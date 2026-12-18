@@ -1,0 +1,6 @@
+{
+  "name": "Neon Ascent",
+  "description": "Futuristic 2D physics-based hill-climbing racing game with fixed-timestep independent suspension, 10 vehicles, 6 environments, dynamic weather, upgrades, and stunts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

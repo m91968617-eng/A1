@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #060b18;
+    color: #f1f5f9;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    overscroll-behavior: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  button {
+    touch-action: manipulation;
+  }
+}
+
+.font-display {
+  font-family: "Outfit", system-ui, sans-serif;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-text-shadow {
+  text-shadow: 0 2px 6px rgba(2, 6, 23, 0.92), 0 0 2px rgba(2, 6, 23, 0.95);
+}
+
+.neon-panel {
+  background: linear-gradient(180deg, rgba(12, 22, 42, 0.92) 0%, rgba(7, 13, 28, 0.94) 100%);
+  border: 1px solid rgba(34, 211, 238, 0.24);
+  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(165, 243, 252, 0.08);
+}
+
+.neon-cta {
+  background: linear-gradient(135deg, #22d3ee 0%, #a3e635 100%);
+  box-shadow: 0 6px 24px rgba(34, 211, 238, 0.34), 0 0 0 1px rgba(255, 255, 255, 0.22) inset;
+}
+
+.neon-cta:hover {
+  filter: brightness(1.06);
+}
+
+.neon-text-cyan {
+  text-shadow: 0 0 18px rgba(34, 211, 238, 0.45);
+}
+
+.neon-range {
+  accent-color: #22d3ee;
+}
+
+.touch-pedal {
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pedal-25d {
+  position: relative;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow:
+    0 5px 14px rgba(2, 6, 23, 0.65),
+    inset 0 2px 1px rgba(255, 255, 255, 0.22),
+    inset 0 -4px 6px rgba(0, 0, 0, 0.45);
+  transition:
+    transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    filter 120ms ease,
+    box-shadow 140ms ease;
+}
+
+.pedal-25d::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+
+.pedal-25d[data-pressed="true"],
+.pedal-25d:active {
+  transform: perspective(160px) scale(0.92) rotateX(10deg) translateY(2px);
+  filter: brightness(1.18);
+  box-shadow:
+    0 2px 6px rgba(2, 6, 23, 0.8),
+    0 0 18px rgba(34, 211, 238, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.55);
+}
+
+.pedal-grip-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.32) 1.3px, transparent 1.4px);
+  background-size: 9px 7px;
+  width: 26px;
+  height: 14px;
+  border-radius: 3px;
+  opacity: 0.75;
+}
+
+@keyframes boostReadyPulse {
+  0%, 100% {
+    box-shadow: 0 5px 14px rgba(2, 6, 23, 0.65), 0 0 12px rgba(34, 211, 238, 0.28), inset 0 2px 1px rgba(255, 255, 255, 0.22);
+  }
+  50% {
+    box-shadow: 0 5px 14px rgba(2, 6, 23, 0.65), 0 0 24px rgba(34, 211, 238, 0.62), inset 0 2px 1px rgba(255, 255, 255, 0.35);
+  }
+}
+
+.pedal-boost-full {
+  animation: boostReadyPulse 1.8s ease-in-out infinite;
+}
+
+.pedal-boost-empty {
+  opacity: 0.68;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
